@@ -1,0 +1,1 @@
+### If you were designing this for a larger scale system, how would you structure & store the transaction data for easy retrieval? ###
