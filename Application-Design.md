@@ -3,11 +3,11 @@ This page details the design related aspects for the given given project.
 ### Feature Requirements ###
 
 * Accept a List of Ethereum Wallet Addresses, and generate CSV files for Historical Transactions based on the following categories:
-- Normal (External) Transactions
-- Internal Transactions
-- ERC20 Token transfers
-- ERC721 Token transfers
-- ERC1155 Token Transfers
+  - Normal (External) Transactions
+  - Internal Transactions
+  - ERC20 Token transfers
+  - ERC721 Token transfers
+  - ERC1155 Token Transfers
 
 * Support Fetching of Large amounts of Transaction Data from external API, as certain wallet addresses may have many transactions.  
 
