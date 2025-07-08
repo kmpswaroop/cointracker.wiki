@@ -1,4 +1,9 @@
-### If you were designing this for a larger scale system, how would you structure & store the transaction data for easy retrieval? ###
+### Introduction ###
+
+If you were designing this for a larger scale system, how would you structure & store the transaction data for easy retrieval?
+
+
+### Components ###
 
 In order to scale the system, there would be an event driven micro services based system having the following components:
 
@@ -18,6 +23,8 @@ In order to scale the system, there would be an event driven micro services base
   - Get Transactions for a given wallet address from the event bus and write it to a file.
   - Publish the file to a CDN so that the client can access it.
 
+
+### Design and Architecture ###
 
 
 ![image](https://github.com/user-attachments/assets/862b0ed2-0303-4a92-8a66-4a5f6e0849a2)
