@@ -1,5 +1,6 @@
 This page details the design related aspects for the given given project.
 
+
 ### Feature Requirements ###
 
 * Accept a List of Ethereum Wallet Addresses, and generate CSV files for Historical Transactions based on the following categories:
@@ -15,11 +16,20 @@ This page details the design related aspects for the given given project.
 
 * Support parallel fetching of transactions to reduce script runtime, as the external source provides different APIs per transaction type.
 
+* Ensure Fault Tolerance and Isolation of Failures: Fetch/Write Failures of one transaction type should not bring down the whole script.
+
+
+### Design Considerations for Future Enhancements ###
+
+- Add more clients to Fetch the Blockchain data from other sources like blockchain.com; additionally, we should also be able to fallback to another data source in case of failures (fault tolerance).
+
+- The Fetch Data and the Export to File functionality should be decoupled; These functions could later be deployed as separate services.
+
 
 ### Package Structure ###
 
 ```
-|── org
+└── org
     └── cointracker
         └── transaction
             ├── client
@@ -38,6 +48,8 @@ This page details the design related aspects for the given given project.
             │   │   ├── InternalTransactionsClient.java
             │   │   └── NormalTransactionsClient.java
             │   └── TransactionsRequest.java
+            ├── fetch
+            │   └── TransactionsFetcher.java
             ├── Main.java
             ├── model
             │   ├── EthERC1155Transaction.java
@@ -48,10 +60,9 @@ This page details the design related aspects for the given given project.
             │   ├── EthTokenTransaction.java
             │   ├── EthTransaction.java
             │   └── TransactionType.java
-            ├── script
+            ├── task
             │   ├── AllTransactionsWriterTask.java
-            │   ├── Runner.java
-            │   └── TransactionsFetcher.java
+            │   └── Runner.java
             └── writer
                 ├── AbstractCsvFileWriter.java
                 ├── CsvFileWriterFactory.java
@@ -60,9 +71,5 @@ This page details the design related aspects for the given given project.
                 ├── EthNormalTransactionCsvWriter.java
                 ├── EthTokenTransactionCsvWriter.java
                 └── WriteException.java
-
 ```
-
-
-
 
