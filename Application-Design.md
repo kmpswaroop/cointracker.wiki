@@ -73,3 +73,15 @@ This page details the design related aspects for the given given project.
                 └── WriteException.java
 ```
 
+
+### Test Cases ###
+
+* Functional Tests
+  - Test the Client package
+  - Test Retrials in case of API Failures
+
+* Non Functional Tests
+  - Test time taken to fetch write transactions for Large Addresses
+  
+
+
